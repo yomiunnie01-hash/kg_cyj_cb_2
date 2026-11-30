@@ -1,0 +1,245 @@
+/* =========================================================
+   Title screen — 고전 판타지 게임 시작 화면
+   ========================================================= */
+.title-screen {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--plum-800);
+}
+
+.title-screen__bg { position: absolute; inset: 0; }
+.title-screen__bg .img-layer__img { transform: scale(1.06); animation: title-drift 40s ease-in-out infinite alternate; }
+@keyframes title-drift { to { transform: scale(1.12) translateY(-1.5%); } }
+
+.title-screen__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 46% at 50% 50%, rgba(44, 31, 42, .62) 0%, rgba(44, 31, 42, .35) 55%, transparent 80%),
+    radial-gradient(130% 100% at 50% 50%, transparent 40%, rgba(34, 23, 31, .85) 100%),
+    linear-gradient(180deg, rgba(34, 23, 31, .35) 0%, transparent 30%, transparent 65%, rgba(34, 23, 31, .8) 100%);
+}
+
+.title-screen__circle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(118vmin, 860px);
+  height: min(118vmin, 860px);
+  margin: calc(min(118vmin, 860px) / -2) 0 0 calc(min(118vmin, 860px) / -2);
+  color: var(--gold-light);
+  opacity: .2;
+  filter: drop-shadow(0 0 6px rgba(232, 200, 140, .6));
+  animation: spin 160s linear infinite;
+  pointer-events: none;
+}
+
+.title-screen__particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.title-screen__frame {
+  position: absolute;
+  inset: 18px;
+  pointer-events: none;
+  border-color: rgba(196, 163, 117, .7);
+}
+
+.title-screen__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(100% - 48px, 760px);
+  padding: 24px 0 40px;
+  text-align: center;
+  animation: title-rise 1.4s var(--ease-elegant) both;
+}
+@keyframes title-rise { from { opacity: 0; transform: translateY(14px); } }
+
+.title-eyebrow {
+  font-family: var(--font-display-en);
+  font-weight: 600;
+  font-size: clamp(10px, .6rem + .25vw, 13px);
+  letter-spacing: .42em;
+  color: var(--gold-light);
+  padding-left: .42em;
+  text-shadow: 0 0 12px rgba(34, 23, 31, .9);
+}
+
+.title-crest {
+  width: clamp(84px, 9vw, 120px);
+  height: auto;
+  aspect-ratio: 120 / 70;
+  color: var(--gold);
+  filter: drop-shadow(0 0 8px rgba(232, 200, 140, .55));
+}
+
+.title-logo {
+  margin: -4px 0 0;
+  line-height: 1.1;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: clamp(2.7rem, 1.4rem + 6vw, 6rem);
+  letter-spacing: .02em;
+}
+.title-logo__text {
+  position: relative;
+  display: inline-block;
+  background: var(--grad-gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(57, 40, 55, .9)) drop-shadow(0 0 22px rgba(232, 200, 140, .45));
+}
+.title-logo__text::after { /* 은은한 반짝임 스윕 */
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, .85) 50%, transparent 60%);
+  background-size: 250% 100%;
+  background-position: 150% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: logo-shine 6s ease-in-out 1.6s infinite;
+}
+@keyframes logo-shine { 0%, 60% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+
+.title-divider { display: flex; align-items: center; gap: 12px; width: min(320px, 70%); color: var(--gold); }
+.title-divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.title-divider span:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+.title-divider .icon { width: 14px; height: 14px; }
+
+.title-tagline {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.05rem, .9rem + .8vw, 1.6rem);
+  color: var(--ivory);
+  text-shadow: var(--shadow-text);
+  letter-spacing: .01em;
+}
+.title-teaser {
+  margin-top: -4px;
+  font-size: clamp(.875rem, .82rem + .2vw, 1rem);
+  color: var(--lavender-light);
+  text-shadow: 0 0 10px rgba(34, 23, 31, .9);
+}
+
+/* ---- NEW GAME button ---- */
+.btn-newgame {
+  position: relative;
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-width: min(320px, 86vw);
+  min-height: 72px;
+  padding: 12px 40px;
+  border: 1px solid var(--gold-light);
+  border-radius: 4px;
+  background: var(--grad-burgundy);
+  box-shadow:
+    inset 0 0 0 4px rgba(57, 40, 55, .7),
+    inset 0 0 0 5px rgba(196, 163, 117, .6),
+    0 10px 30px rgba(20, 10, 18, .55);
+  transition: transform var(--t-fast), box-shadow var(--t-med);
+}
+.btn-newgame::before, .btn-newgame::after { /* 양 끝 다이아몬드 */
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  transform: rotate(45deg);
+  background: var(--grad-gold);
+  border: 1px solid var(--gold-pale);
+  box-shadow: 0 0 10px rgba(232, 200, 140, .7);
+}
+.btn-newgame::before { left: -8px; }
+.btn-newgame::after { right: -8px; }
+
+.btn-newgame__glow {
+  position: absolute;
+  inset: -10px;
+  border-radius: 10px;
+  background: radial-gradient(closest-side, rgba(232, 200, 140, .35), transparent);
+  opacity: .6;
+  animation: glow-breathe 3.2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+@keyframes glow-breathe { 50% { opacity: 1; transform: scale(1.04); } }
+
+.btn-newgame__label { display: grid; gap: 2px; }
+.btn-newgame__en {
+  font-family: var(--font-display-en);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: .32em;
+  padding-left: .32em;
+  background: var(--grad-gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.btn-newgame__ko { font-family: var(--font-title); font-weight: 700; font-size: .95rem; color: var(--gold-pale); letter-spacing: .14em; }
+.btn-newgame__spark { width: 16px; height: 16px; color: var(--gold-light); transition: transform var(--t-med) var(--ease-elegant); }
+
+.btn-newgame:hover:not(:disabled), .btn-newgame:focus-visible {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 4px rgba(57, 40, 55, .7),
+    inset 0 0 0 5px rgba(232, 211, 166, .95),
+    var(--glow-gold),
+    0 14px 36px rgba(20, 10, 18, .6);
+}
+.btn-newgame:hover:not(:disabled) .btn-newgame__spark { transform: rotate(180deg) scale(1.2); }
+.btn-newgame:active:not(:disabled) { transform: translateY(0) scale(.99); }
+
+.title-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 0;
+  margin-top: 10px;
+  font-size: var(--fs-sm);
+  color: var(--gold-pale);
+  text-shadow: 0 0 8px rgba(34, 23, 31, .95);
+}
+.title-meta li { display: inline-flex; align-items: center; }
+.title-meta li + li::before { content: "✦"; margin: 0 12px; font-size: 9px; color: var(--gold); }
+
+.title-footnote {
+  position: absolute;
+  bottom: 32px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 0 40px;
+  text-align: center;
+  font-size: 11px;
+  color: rgba(244, 231, 200, .5);
+  letter-spacing: .04em;
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 600px) {
+  .title-screen__frame { inset: 10px; }
+  .title-screen__frame.ornate--lg { --orn-size: 64px; --orn-inset: 6px; }
+  .title-screen__content { gap: 12px; padding-bottom: 56px; }
+  .btn-newgame { padding: 12px 28px; min-height: 68px; }
+  .btn-newgame__en { font-size: 1.2rem; }
+  .title-footnote { bottom: 22px; padding: 0 28px; }
+}
+@media (max-height: 620px) {
+  .title-crest, .title-teaser { display: none; }
+  .btn-newgame { margin-top: 8px; }
+  .title-footnote { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-screen__circle, .title-screen__bg .img-layer__img, .title-logo__text::after, .btn-newgame__glow { animation: none; }
+}

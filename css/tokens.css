@@ -1,0 +1,72 @@
+/* =========================================================
+   빙의했습니다! — Design Tokens
+   모든 색·글꼴·간격·효과는 이 파일에서만 정의합니다.
+   ========================================================= */
+:root {
+  /* ---- Brand palette (기획 지정 6색) ---- */
+  --plum-midnight: #392837;   /* 미드나이트 플럼: 메인 배경, 깊은 그림자 */
+  --burgundy:      #652F42;   /* 로열 버건디: 강조 버튼, 리본 */
+  --gold:          #C4A375;   /* 앤틱 골드: 프레임, 장식, 포인트 */
+  --ivory:         #FAF0DD;   /* 양피지 아이보리: 대화창, 카드 */
+  --lavender:      #A58AAE;   /* 미스틱 라벤더: 마법 효과, 보조 */
+  --brown-deep:    #513842;   /* 딥 브라운: 본문 텍스트(양피지 위) */
+
+  /* ---- Derived tones ---- */
+  --plum-900: #22171f;
+  --plum-800: #2c1f2a;
+  --plum-700: #392837;
+  --plum-600: #4a3446;
+  --gold-light: #e8d3a6;
+  --gold-pale:  #f4e7c8;
+  --gold-dark:  #8f7246;
+  --ivory-shade: #efe0c2;
+  --ivory-edge:  #d9c39b;
+  --lavender-light: #d6c6dc;
+  --ink: #3a2731;
+
+  /* ---- Gradients ---- */
+  --grad-gold: linear-gradient(180deg, #f6e6bf 0%, #d9bb85 38%, #b38e57 62%, #e9d3a2 100%);
+  --grad-gold-text: linear-gradient(180deg, #fff4d6 0%, #ecd29b 45%, #c4a375 70%, #f1dcae 100%);
+  --grad-parchment: radial-gradient(120% 140% at 50% 0%, #fdf6e7 0%, #faf0dd 45%, #f1e2c4 100%);
+  --grad-night: radial-gradient(120% 90% at 50% 10%, #4a3446 0%, #392837 45%, #22171f 100%);
+  --grad-burgundy: linear-gradient(180deg, #7a3a51 0%, #652F42 55%, #4b2231 100%);
+
+  /* ---- Typography ---- */
+  --font-title: "Nanum Myeongjo", "Noto Serif KR", "Batang", serif;
+  --font-display-en: "Cinzel", "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-dialog: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
+
+  /* ---- Spacing / radii ---- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+  --r-sm: 4px; --r-md: 8px; --r-lg: 14px;
+
+  /* ---- Effects ---- */
+  --glow-gold: 0 0 0 1px rgba(232, 211, 166, .9), 0 0 14px rgba(232, 200, 140, .65), 0 0 32px rgba(196, 163, 117, .35);
+  --shadow-panel: 0 18px 40px rgba(20, 10, 18, .45), 0 2px 6px rgba(20, 10, 18, .35);
+  --shadow-text: 0 1px 0 rgba(0, 0, 0, .35), 0 0 18px rgba(30, 15, 25, .55);
+
+  /* ---- Motion ---- */
+  --ease-elegant: cubic-bezier(.22, .8, .28, 1);
+  --t-fast: 180ms;
+  --t-med: 420ms;
+  --t-slow: 900ms;
+  --t-scene: 700ms;
+
+  /* ---- Layout ---- */
+  --topbar-h: 64px;
+  --status-w: 320px;
+  --game-max-w: 1440px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 1ms; --t-med: 1ms; --t-slow: 1ms; --t-scene: 1ms; }
+}

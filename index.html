@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>빙의했습니다! — 자고 일어나니 내가 로판 속 등장인물로 깨어났다?!</title>
+  <meta name="description" content="5개의 질문에 답하면 로맨스 판타지 속 30종의 등장인물 중 하나로 빙의합니다. 약 1분, 회원가입 없이." />
+  <meta name="theme-color" content="#392837" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/title.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/result.css" />
+</head>
+<body>
+  <!-- 공용 SVG 아이콘·장식 스프라이트 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f6e6bf" />
+        <stop offset=".45" stop-color="#d4b57f" />
+        <stop offset=".7" stop-color="#b08b55" />
+        <stop offset="1" stop-color="#ead4a3" />
+      </linearGradient>
+    </defs>
+
+    <symbol id="i-orn-corner" viewBox="0 0 90 90">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M5 88 V20 Q5 5 20 5 H88" stroke-width="1.6" />
+        <path d="M11 88 V26 Q11 11 26 11 H88" stroke-width=".8" opacity=".65" />
+        <path d="M20 58 C20 36 36 20 58 20" stroke-width="1" />
+        <path d="M24 40 c2-9 10-13 15-9 c4 3 1 10-5 9" stroke-width="1.1" />
+        <path d="M40 24 c-9 2-13 10-9 15 c3 4 10 1 9-5" stroke-width="1.1" />
+        <path d="M58 20 c4 0 7 2 8 5 M20 58 c0 4 2 7 5 8" stroke-width="1" />
+      </g>
+      <path d="M5 -1 L9 5 L5 11 L1 5 Z" transform="translate(0 0) rotate(45 5 5)" fill="currentColor" />
+      <circle cx="31" cy="31" r="2.2" fill="currentColor" />
+      <circle cx="68" cy="27" r="1.4" fill="currentColor" />
+      <circle cx="27" cy="68" r="1.4" fill="currentColor" />
+    </symbol>
+
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 1.8l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9l7.1-.6z" />
+    </symbol>
+
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M12 0C12.8 7.4 16.6 11.2 24 12 16.6 12.8 12.8 16.6 12 24 11.2 16.6 7.4 12.8 0 12 7.4 11.2 11.2 7.4 12 0Z" />
+    </symbol>
+
+    <symbol id="i-caret" viewBox="0 0 24 24">
+      <path d="M5 8h14l-7 9z" />
+    </symbol>
+
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <path d="M7.5 12.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+
+    <symbol id="i-scroll" viewBox="0 0 24 24">
+      <path d="M6 3h11a3 3 0 0 1 0 6h-1v10a2 2 0 0 1-2 2H5a2 2 0 0 1 0-4h1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M9 9h4M9 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </symbol>
+
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    </symbol>
+
+    <symbol id="i-book-crest" viewBox="0 0 120 70">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 62 C48 54 30 52 14 56 V20 C30 16 48 18 60 26 C72 18 90 16 106 20 V56 C90 52 72 54 60 62 Z" stroke-width="1.6" />
+        <path d="M60 26 V62" stroke-width="1.2" />
+        <path d="M22 28 C32 26 44 27 52 31 M22 36 C32 34 44 35 52 39 M22 44 C32 42 44 43 52 47" stroke-width=".9" opacity=".7" />
+        <path d="M98 28 C88 26 76 27 68 31 M98 36 C88 34 76 35 68 39 M98 44 C88 42 76 43 68 47" stroke-width=".9" opacity=".7" />
+        <path d="M2 40 H10 M110 40 H118" stroke-width="1" />
+      </g>
+      <path d="M60 0C60.6 5.6 63.4 8.4 69 9 63.4 9.6 60.6 12.4 60 18 59.4 12.4 56.6 9.6 51 9 56.6 8.4 59.4 5.6 60 0Z" fill="currentColor" />
+    </symbol>
+
+    <symbol id="i-magic-circle" viewBox="0 0 400 400">
+      <defs>
+        <path id="mc-text-path" d="M200 200 m-162 0 a162 162 0 1 1 324 0 a162 162 0 1 1 -324 0" />
+      </defs>
+      <g fill="none" stroke="currentColor">
+        <circle cx="200" cy="200" r="190" stroke-width="1.4" />
+        <circle cx="200" cy="200" r="182" stroke-width=".6" />
+        <circle cx="200" cy="200" r="146" stroke-width="1.1" />
+        <circle cx="200" cy="200" r="140" stroke-width=".5" stroke-dasharray="2 6" />
+        <circle cx="200" cy="200" r="64" stroke-width="1" />
+        <circle cx="200" cy="200" r="40" stroke-width=".6" />
+        <path d="M200 60 L321.2 270 L78.8 270 Z" stroke-width="1" />
+        <path d="M200 340 L78.8 130 L321.2 130 Z" stroke-width="1" />
+        <path d="M200 10 V60 M200 340 V390 M10 200 H60 M340 200 H390" stroke-width=".8" />
+        <path d="M65.6 65.6 L101 101 M334.4 65.6 L299 101 M65.6 334.4 L101 299 M334.4 334.4 L299 299" stroke-width=".6" />
+      </g>
+      <g fill="currentColor">
+        <circle cx="200" cy="60" r="5" /><circle cx="321.2" cy="270" r="5" /><circle cx="78.8" cy="270" r="5" />
+        <circle cx="200" cy="340" r="5" /><circle cx="78.8" cy="130" r="5" /><circle cx="321.2" cy="130" r="5" />
+        <circle cx="200" cy="10" r="3" /><circle cx="200" cy="390" r="3" /><circle cx="10" cy="200" r="3" /><circle cx="390" cy="200" r="3" />
+      </g>
+      <text font-family="Cinzel, serif" font-size="15" letter-spacing="6" fill="currentColor">
+        <textPath href="#mc-text-path">ANIMA · FATUM · AMOR · STELLA · CORONA · ROSA · ANIMA · FATUM · AMOR ·</textPath>
+      </text>
+    </symbol>
+
+    <symbol id="i-butler-silhouette" viewBox="0 0 200 320">
+      <path d="M100 30c-26 0-42 18-42 44 0 14 4 24 10 32-6 4-8 12-6 18 4 2 10 6 14 14l6 2c4 10 10 16 18 16s14-6 18-16l6-2c4-8 10-12 14-14 2-6 0-14-6-18 6-8 10-18 10-32 0-26-16-44-42-44z" />
+      <path d="M30 320c0-70 18-110 46-124l24 26 24-26c28 14 46 54 46 124z" />
+    </symbol>
+  </svg>
+
+  <div id="app" class="app">
+    <!-- ============ SCREEN 1: TITLE ============ -->
+    <section id="screen-title" class="screen title-screen" aria-label="게임 타이틀"></section>
+
+    <!-- ============ SCREEN 2: GAME ============ -->
+    <section id="screen-game" class="screen game-screen" aria-label="빙의 시뮬레이션"></section>
+
+    <!-- ============ SCREEN 3: RESULT ============ -->
+    <section id="screen-result" class="screen result-screen" aria-label="빙의 결과"></section>
+
+    <!-- 화면 전환용 커튼 -->
+    <div id="curtain" class="curtain is-closed" aria-hidden="true"></div>
+  </div>
+
+  <!-- 데이터 (교체·수정은 data/ 폴더에서) -->
+  <script src="data/assets.js"></script>
+  <script src="data/script.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="data/characters.js"></script>
+  <script src="data/names.js"></script>
+
+  <!-- 코어 -->
+  <script src="js/core/util.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/core/fate.js"></script>
+  <script src="js/core/shareCard.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/typewriter.js"></script>
+  <script src="js/core/particles.js"></script>
+
+  <!-- 재사용 UI 컴포넌트 -->
+  <script src="js/components/ornate.js"></script>
+  <script src="js/components/imageLayer.js"></script>
+  <script src="js/components/sceneStage.js"></script>
+  <script src="js/components/dialogueBox.js"></script>
+  <script src="js/components/choiceList.js"></script>
+  <script src="js/components/nameForm.js"></script>
+  <script src="js/components/progressMeter.js"></script>
+  <script src="js/components/statusPanel.js"></script>
+  <script src="js/components/analysisOverlay.js"></script>
+  <script src="js/components/fateCard.js"></script>
+  <script src="js/components/statBars.js"></script>
+  <script src="js/components/shareBar.js"></script>
+
+  <!-- 화면 -->
+  <script src="js/screens/titleScreen.js"></script>
+  <script src="js/screens/gameScreen.js"></script>
+  <script src="js/screens/resultScreen.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
